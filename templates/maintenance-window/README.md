@@ -122,9 +122,10 @@ sends in a durable store keyed by occurrence and recipient. [Brevo idempotency](
 
 ## Workflow canvas
 
-Start with the inputs on the left. The Switch sends Preview occurrences up to
-the Preview column and unrecognized occurrences down to Review. Follow the
-live path from left to right through the health check, Cloudflare, Statuspage,
-and Slack. Brevo notices sit below the main path on the right.
+Start with the inputs on the left. The Switch sends Preview occurrences to the
+green sections in maintenance order. Unrecognized occurrences go to Review.
+The Live sections show the health checks, the Cloudflare and Statuspage
+transitions, and the Slack and Brevo notifications. Operations warnings and
+customer reminders go directly to their notification sections.
 
 ![The n8n canvas showing Event Window, Preview outputs, and the live operations and customer notice paths](./workflow-canvas.png)

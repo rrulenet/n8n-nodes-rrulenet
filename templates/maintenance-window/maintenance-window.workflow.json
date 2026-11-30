@@ -84,7 +84,7 @@
       "typeVersion": 1,
       "position": [
         0,
-        0
+        304
       ]
     },
     {
@@ -95,7 +95,7 @@
       "typeVersion": 1,
       "position": [
         0,
-        430
+        480
       ]
     },
     {
@@ -107,8 +107,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        190,
-        430
+        192,
+        480
       ]
     },
     {
@@ -120,8 +120,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        590,
-        620
+        640,
+        400
       ]
     },
     {
@@ -131,7 +131,7 @@
           "values": [
             {
               "renameOutput": true,
-              "outputKey": "Customer reminder D-7",
+              "outputKey": "D-7 notice",
               "conditions": {
                 "options": {
                   "caseSensitive": true,
@@ -155,7 +155,7 @@
             },
             {
               "renameOutput": true,
-              "outputKey": "Customer reminder D-1",
+              "outputKey": "D-1 notice",
               "conditions": {
                 "options": {
                   "caseSensitive": true,
@@ -179,7 +179,7 @@
             },
             {
               "renameOutput": true,
-              "outputKey": "Operations warning T-2h",
+              "outputKey": "T-2h warning",
               "conditions": {
                 "options": {
                   "caseSensitive": true,
@@ -203,7 +203,7 @@
             },
             {
               "renameOutput": true,
-              "outputKey": "Operations warning T-15m",
+              "outputKey": "T-15m warning",
               "conditions": {
                 "options": {
                   "caseSensitive": true,
@@ -299,7 +299,7 @@
             },
             {
               "renameOutput": true,
-              "outputKey": "Live health check",
+              "outputKey": "Live health",
               "conditions": {
                 "options": {
                   "caseSensitive": true,
@@ -324,7 +324,7 @@
             },
             {
               "renameOutput": true,
-              "outputKey": "Live maintenance start",
+              "outputKey": "Live start",
               "conditions": {
                 "options": {
                   "caseSensitive": true,
@@ -349,7 +349,7 @@
             },
             {
               "renameOutput": true,
-              "outputKey": "Live operations warning",
+              "outputKey": "Live ops",
               "conditions": {
                 "options": {
                   "caseSensitive": true,
@@ -374,7 +374,7 @@
             },
             {
               "renameOutput": true,
-              "outputKey": "Live customer reminders",
+              "outputKey": "Live notices",
               "conditions": {
                 "options": {
                   "caseSensitive": true,
@@ -401,7 +401,7 @@
         },
         "options": {
           "fallbackOutput": "extra",
-          "renameFallbackOutput": "Review only"
+          "renameFallbackOutput": "Review"
         }
       },
       "id": "0d9f0b27-d075-5737-97a4-86098fae8130",
@@ -409,8 +409,8 @@
       "type": "n8n-nodes-base.switch",
       "typeVersion": 3.2,
       "position": [
-        785,
-        970
+        848,
+        240
       ]
     },
     {
@@ -425,8 +425,8 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        1105,
-        -820
+        1216,
+        -656
       ]
     },
     {
@@ -441,8 +441,8 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        1105,
-        -620
+        1216,
+        -480
       ]
     },
     {
@@ -457,8 +457,8 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        1105,
-        -420
+        1216,
+        -304
       ]
     },
     {
@@ -473,8 +473,8 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        1105,
-        -220
+        1216,
+        -128
       ]
     },
     {
@@ -489,8 +489,8 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        1105,
-        70
+        1216,
+        80
       ]
     },
     {
@@ -505,8 +505,8 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        1105,
-        270
+        1216,
+        240
       ]
     },
     {
@@ -518,8 +518,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        1105,
-        525
+        1600,
+        352
       ]
     },
     {
@@ -534,104 +534,104 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        1105,
-        1740
+        1216,
+        1024
       ]
     },
     {
       "parameters": {
-        "width": 808,
-        "height": 477,
+        "width": 1010,
+        "height": 285,
         "color": 1,
-        "content": "### How it works\n\nEvent Window schedules regional reminders, operations warnings, and the start, progress, and end of a global SaaS maintenance window. Preview shows planned actions. Live mode sends Brevo notices and checks the service. Optional Slack, Cloudflare, and Statuspage actions keep operators, traffic, and the public status page in sync.\n\n### Setup\n\n1. Install `@rrulenet/n8n-nodes-rrulenet` 0.2.0 or later. Tested with 0.2.1 on self-hosted n8n 2.47.3. See the [installation guide](https://docs.n8n.io/integrations/community-nodes/installation-and-management/).\n2. Run **Run manual preview** with the workflow unpublished. Preview requires no credentials.\n3. To go live, set the schedule and public HTTPS webhook. In **Configure maintenance actions**, set the health URL, expected HTTP status, verified sender, and regional recipients. Add rrule.net and Brevo credentials. Keep Brevo sandbox on for your first test.\n4. Optionally add a Slack channel, a pre-created Cloudflare maintenance rule, and a matching scheduled Statuspage maintenance. Add credentials to the Slack node and the enabled HTTP nodes. Turn off automatic start and completion on that Statuspage maintenance.\n5. Enable **Live Actions** in **Configure maintenance actions** and publish. Unpublishing pauses the schedule by default. Republishing an unchanged schedule resumes its future occurrences.\n\n### Customization\n\nUse a health URL that stays reachable while the maintenance rule is active. A failed final check keeps the maintenance open. A successful check allows the enabled closing actions and then the Brevo recovery notice."
+        "content": "## Start here\n\nEvent Window schedules regional customer reminders, operations warnings, and the start, progress, and end of a global maintenance window.\n\n**Try Preview**  \nInstall `@rrulenet/n8n-nodes-rrulenet` 0.2.0 or later ([installation guide](https://docs.n8n.io/integrations/community-nodes/installation-and-management/)). Keep the workflow unpublished and select **Run manual preview**. It uses sample occurrences and requires no credentials.\n\n**Set up Live**  \nSet the schedule and public HTTPS webhook. In **Configure maintenance actions**, set the health URL, expected status, verified sender, and regional recipients. Add rrule.net and Brevo credentials. Keep Brevo sandbox on for your first test. Enable **Live Actions** before publishing.\n\nSlack, Cloudflare, and Statuspage are optional. Configure their IDs and credentials to use them. Use a health URL that remains reachable during maintenance. Turn off automatic start and completion on the scheduled Statuspage maintenance."
       },
       "id": "86360990-fd69-5605-b288-e98b6a8e858f",
       "name": "Start here",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        -80,
-        -950
+        -64,
+        -96
       ]
     },
     {
       "parameters": {
-        "width": 423,
-        "height": 725,
+        "width": 435,
+        "height": 426,
         "color": 7,
-        "content": "## Choose an input\n\nUse Event Window for scheduled occurrences or run the manual branch to load synthetic examples. Manual runs always use Preview."
+        "content": "## Choose an input\n\nUse Event Window for the schedule or run the manual trigger with sample occurrences."
       },
       "id": "fd5dc637-d7bb-50c2-816b-466ce8b790e1",
       "name": "Choose an input",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        -80,
-        -125
+        -64,
+        208
       ]
     },
     {
       "parameters": {
-        "width": 650,
-        "height": 1325,
+        "width": 660,
+        "height": 525,
         "color": 7,
-        "content": "## Configure and route\n\nSet the delivery and health options in one place. The Switch sends each target to the Preview column above or to one of the live paths."
+        "content": "## Configure and route\n\nConfigure live actions and route each occurrence."
       },
       "id": "c81df0aa-7a10-5978-ad1c-d275535f9656",
       "name": "Prepare and route occurrences",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        355,
-        145
+        400,
+        208
       ]
     },
     {
       "parameters": {
-        "width": 350,
-        "height": 890,
-        "color": 7,
-        "content": "## Preview · Before the window\n\nInspect the two local customer reminders and the two operations warnings."
+        "width": 360,
+        "height": 776,
+        "color": 4,
+        "content": "## Preview · Before the window\n\nReview the regional notices and the operations warnings."
       },
       "id": "29a74370-a5ca-55fb-b0fa-aa9da48f8646",
       "name": "Prepare for maintenance",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        1015,
-        -955
+        1152,
+        -768
       ]
     },
     {
       "parameters": {
-        "width": 350,
-        "height": 458,
-        "color": 7,
-        "content": "## Preview · During the window\n\nInspect the planned start actions and a service health check."
+        "width": 360,
+        "height": 390,
+        "color": 4,
+        "content": "## Preview · During the window"
       },
       "id": "29906a86-e267-589e-a2b6-ea2ba2e40e7c",
       "name": "During maintenance",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        1015,
-        -45
+        1152,
+        16
       ]
     },
     {
       "parameters": {
-        "width": 350,
-        "height": 219,
-        "color": 7,
-        "content": "## Preview · Recovery\n\nCompare the decisions for a healthy, failed, or unknown recovery check."
+        "width": 336,
+        "height": 195,
+        "color": 4,
+        "content": "## Preview · Recovery"
       },
       "id": "8087914c-9825-5abb-b26e-03aad00935c4",
       "name": "Recover or review",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        1015,
-        429
+        1536,
+        288
       ]
     },
     {
@@ -708,8 +708,8 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        390,
-        270
+        448,
+        400
       ]
     },
     {
@@ -737,8 +737,8 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        1105,
-        745
+        1952,
+        464
       ],
       "onError": "continueRegularOutput"
     },
@@ -751,8 +751,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        1280,
-        745
+        2144,
+        464
       ]
     },
     {
@@ -762,7 +762,7 @@
           "values": [
             {
               "renameOutput": true,
-              "outputKey": "Health check failed",
+              "outputKey": "Failed check",
               "conditions": {
                 "options": {
                   "caseSensitive": true,
@@ -787,7 +787,7 @@
             },
             {
               "renameOutput": true,
-              "outputKey": "Recovery confirmed",
+              "outputKey": "Recovery OK",
               "conditions": {
                 "options": {
                   "caseSensitive": true,
@@ -819,8 +819,8 @@
       "type": "n8n-nodes-base.switch",
       "typeVersion": 3.2,
       "position": [
-        1455,
-        745
+        2336,
+        464
       ]
     },
     {
@@ -833,8 +833,8 @@
       "type": "n8n-nodes-base.stopAndError",
       "typeVersion": 1,
       "position": [
-        4970,
-        1350
+        5968,
+        896
       ]
     },
     {
@@ -846,8 +846,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        4970,
-        1915
+        5968,
+        1184
       ]
     },
     {
@@ -880,8 +880,8 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        5140,
-        1910
+        6160,
+        1184
       ]
     },
     {
@@ -893,15 +893,15 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        5315,
-        1905
+        6352,
+        1184
       ]
     },
     {
       "parameters": {
-        "content": "## Live · Verify service health\n\nCheck the service during the window and again at the planned end. Only a successful final check can close the maintenance.",
-        "width": 595,
-        "height": 279,
+        "content": "## Live · Verify service health\n\nCheck the service during the window and at the planned end. A successful final check allows recovery.",
+        "width": 672,
+        "height": 270,
         "color": 7
       },
       "id": "170682f5-d02d-5d42-9793-32f018d76a08",
@@ -909,15 +909,15 @@
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        1015,
-        665
+        1904,
+        352
       ]
     },
     {
       "parameters": {
-        "content": "## Live · Send customer notices\n\nUse Brevo for regional reminders and confirmed recovery. Sandbox validates the request without delivering mail.",
-        "width": 650,
-        "height": 338,
+        "content": "## Live · Send customer notices\n\nBrevo sends regional reminders and confirmed recovery notices. Sandbox validates requests without delivering email.",
+        "width": 555,
+        "height": 280,
         "color": 7
       },
       "id": "110f556c-1d02-5a85-8193-905a6e89e339",
@@ -925,8 +925,8 @@
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        4870,
-        1785
+        5952,
+        1056
       ]
     },
     {
@@ -938,8 +938,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        1655,
-        1025
+        2544,
+        864
       ]
     },
     {
@@ -972,8 +972,8 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        1825,
-        1030
+        2736,
+        1328
       ]
     },
     {
@@ -1001,8 +1001,8 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        2000,
-        955
+        2928,
+        1184
       ]
     },
     {
@@ -1014,8 +1014,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        2175,
-        950
+        3120,
+        1184
       ]
     },
     {
@@ -1048,8 +1048,8 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        2350,
-        1085
+        3312,
+        1328
       ]
     },
     {
@@ -1077,8 +1077,8 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        2525,
-        950
+        3504,
+        1184
       ]
     },
     {
@@ -1090,8 +1090,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        2695,
-        1010
+        3696,
+        1184
       ]
     },
     {
@@ -1124,8 +1124,8 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        2870,
-        900
+        3872,
+        1184
       ]
     },
     {
@@ -1156,8 +1156,8 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        3045,
-        850
+        4064,
+        1104
       ]
     },
     {
@@ -1169,8 +1169,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        3220,
-        905
+        4256,
+        1168
       ]
     },
     {
@@ -1203,8 +1203,8 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        3395,
-        1045
+        4448,
+        1328
       ]
     },
     {
@@ -1235,8 +1235,8 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        3565,
-        950
+        4640,
+        864
       ]
     },
     {
@@ -1248,8 +1248,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        3740,
-        950
+        4832,
+        864
       ]
     },
     {
@@ -1261,8 +1261,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        4070,
-        1195
+        5024,
+        1008
       ]
     },
     {
@@ -1295,8 +1295,8 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        4245,
-        1020
+        5216,
+        1424
       ]
     },
     {
@@ -1324,8 +1324,8 @@
       "type": "n8n-nodes-base.slack",
       "typeVersion": 2.6,
       "position": [
-        4420,
-        935
+        5392,
+        1264
       ],
       "onError": "continueRegularOutput"
     },
@@ -1338,8 +1338,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        4595,
-        935
+        5584,
+        1264
       ]
     },
     {
@@ -1349,7 +1349,7 @@
           "values": [
             {
               "renameOutput": true,
-              "outputKey": "Failed health check",
+              "outputKey": "Failed check",
               "conditions": {
                 "options": {
                   "caseSensitive": true,
@@ -1406,15 +1406,15 @@
       "type": "n8n-nodes-base.switch",
       "typeVersion": 3.2,
       "position": [
-        4770,
-        1030
+        5776,
+        1424
       ]
     },
     {
       "parameters": {
-        "content": "## Live · Notify operations\n\nSlack sends warnings, health failures, and lifecycle updates. A failed health check stops the workflow before the recovery notice.",
-        "width": 1195,
-        "height": 720,
+        "content": "## Live · Notify operations\n\nSend warnings, health failures, and lifecycle updates to Slack.",
+        "width": 790,
+        "height": 512,
         "color": 7
       },
       "id": "e23f574a-41d3-5d90-8005-e5527c2eaa76",
@@ -1422,15 +1422,15 @@
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        3960,
-        819
+        5152,
+        1072
       ]
     },
     {
       "parameters": {
-        "content": "## Live · Apply the Cloudflare rule\n\nRead the current rule and update it only when needed. Confirm the rule state before moving on to Statuspage.",
-        "width": 1025,
-        "height": 494,
+        "content": "## Live · Apply the Cloudflare rule\n\nUpdate the rule if needed and confirm its state before updating Statuspage.",
+        "width": 1115,
+        "height": 472,
         "color": 7
       },
       "id": "18d2c312-5df8-5caa-b9d5-12705a44e53d",
@@ -1438,54 +1438,54 @@
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        2327,
-        745
+        3296,
+        1008
       ]
     },
     {
       "parameters": {
-        "content": "## Live · Check the scheduled maintenance\n\nMatch the Statuspage maintenance to Event Window and verify that n8n controls its start and completion.",
+        "content": "## Live · Check the scheduled maintenance\n\nVerify that Statuspage matches Event Window and that n8n controls the transition.",
         "color": 7,
-        "width": 763,
-        "height": 359
+        "width": 568,
+        "height": 420
       },
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        1550,
-        875
+        2720,
+        1056
       ],
       "name": "Check the scheduled maintenance",
       "id": "e5e1a2b0-82e3-5254-9baf-278d08b17385"
     },
     {
       "parameters": {
-        "content": "## Review · Unmatched target\n\nUnknown or incomplete occurrences stop here.",
-        "width": 350,
-        "height": 300,
+        "content": "## Review · Unmatched target\n\nInspect unknown or incomplete occurrences.",
+        "width": 360,
+        "height": 245,
         "color": 7
       },
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        1015,
-        1625
+        1152,
+        928
       ],
       "name": "Review · Unmatched target",
       "id": "056583e0-d028-5dc8-a5e5-2de38a123465"
     },
     {
       "parameters": {
-        "content": "## Live · Update Statuspage\n\nSet the maintenance status only when a change is needed. This path continues to Slack.",
-        "width": 575,
-        "height": 367,
+        "content": "## Live · Update Statuspage\n\nSet the maintenance status when a change is needed.",
+        "width": 555,
+        "height": 705,
         "color": 7
       },
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        3365,
-        839
+        4432,
+        768
       ],
       "name": "Live · Update Statuspage",
       "id": "4d6a54e3-2e17-5206-856d-eaf89ebbf37b"
